@@ -1,17 +1,20 @@
 import os
 
-from codetutor import config, core
-from codetutor.cli import format_conversation
+from fitagent import config, core
+from fitagent.cli import format_conversation
 
 
 def test_format_conversation():
     history = [
-        {"role": "user", "content": "What's a loop?"},
-        {"role": "assistant", "content": "Can you guess what a loop might do?"},
+        {"role": "user", "content": "I want to get fit."},
+        {
+            "role": "assistant",
+            "content": "Great!  What fitness goals do you have in mind?",
+        },
     ]
     result = format_conversation(history)
-    assert "User: What's a loop?" in result
-    assert "Assistant: Can you guess what a loop might do?" in result
+    assert "User: I want to get fit." in result
+    assert "Assistant: Great!  What fitness goals do you have in mind?" in result
 
 
 def test_color_output():

@@ -36,7 +36,7 @@ async def fitagent(force_model_select=False):
 
     history = []
     print(
-        "\nHey I'm Tom, your fitness agent!  \nWhat can I help you with today?\n\nUse [q] to quit\n"
+        "\nHey I'm Ted, your fitness agent!  \nWhat can I help you with today?\n\nUse [q] to quit\n"
     )
 
     while True:
