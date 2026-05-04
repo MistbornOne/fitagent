@@ -1,12 +1,12 @@
-# Code Tutor AI 🧙🏼‍♂️
+# Fitness Agent AI 🏋🏼
 
-## An AI-powered interactive CLI coding tutor built with OpenAI Agent SDK.
+## An AI-powered interactive CLI fitness coach built with OpenAI Agent SDK.
 
-**Code Tutor** is built to allow you to _learn_ to code yourself rather than just vibe code your way to success. This AI agent is supportive and uses the **Socractic method** to walk you, the coding student, through solving the problem on your own with guidance.
+**Tom the Fit Agent** is built to assist you in reaching your fitness goals by asking thoughtful intake questions and building a 12 week program that is tailored to your needs.
 
-> 🧠 **Code tutor is built on the principle that we can use AI to accomplish great things, but we need to protect our ability to think critically and learn.**
+The fitness agent is designed to ask a series of questions that paints a picture of your fitness coaching needs, but **please ask for adjustments** if something doesn't quite feel right for you.  For instance, if the agent offers a specific program that you don't like, ask it to refactor the program and give some context as to why.  
 
-If you happen to get stuck and truly can't figure the problem out, you can ask Code Tutor to give you the full answer. It will first verify you want it to simply give you the answer and if you do verify, then it will do so.
+Like any (human) fitness coach, the first program suggested may not be perfect and that's okay.  In the beginning you're getting to know one another and then overtime the coach will learn your needs and improve.
 
 ---
 
@@ -24,10 +24,10 @@ If you happen to get stuck and truly can't figure the problem out, you can ask C
 ### Installation 🔧
 
 ````bash
-git clone https://github.com/MistbornOne/code-tutor-ai.git```
+git clone https://github.com/MistbornOne/fitagent.git```
 
 ```bash
-cd code-tutor-ai
+cd fitagent
 ````
 
 #### Setup OpenAI API Key 🔐
@@ -48,7 +48,7 @@ OPENAI_API_KEY=sk-...
 
 If you use Git to version control, make sure you add your .env to a .gitignore file _before_ you do so.
 
-#### Run the Code Tutor! 🔥
+#### Run the Fitness Agent! 🔥
 
 ```bash
 ./run.sh
@@ -60,10 +60,10 @@ If you use Git to version control, make sure you add your .env to a .gitignore f
 ### Alternative Install with Docker 🐳
 
 ````bash
-git clone https://github.com/MistbornOne/code-tutor-ai.git```
+git clone https://github.com/MistbornOne/fitagent.git```
 
 ```bash
-cd code-tutor-ai
+cd fitagent
 ````
 
 #### Setup OpenAI API Key 🔐
@@ -87,16 +87,16 @@ If you use Git to version control, make sure you add your .env to a .gitignore f
 #### Build Docker Image
 
 ```bash
-docker build -t codetutor .
+docker build -t fitagent .
 ```
 
-#### Run the Code Tutor with Docker! 🔥
+#### Run the Fitness Agent with Docker! 🔥
 
 ```bash
 docker run -it --rm \
   --env-file .env \
   -v ~/Documents/conversations:/logs \
-  codetutor
+  fitagent
 
 ```
 
@@ -106,7 +106,7 @@ docker run -it --rm \
 
 `-v ~/Documents/conversations:/logs` mounts your conversation log folder
 
-`codetutor` is the name of the image you built (or pulled)
+`fitagent` is the name of the image you built (or pulled)
 
 > 💡 Make sure the `.env` file exists in your current directory.
 
@@ -125,32 +125,34 @@ Or
 ```bash
 docker run -it --rm \
 -e OPENAI_API_KEY=sk... \
-codetutor --change-model
+fitagent --change-model
 ```
 
 ---
 
 ### Saving Sessions 📝
 
-When you quit a session with `q` or `exit`, your full conversation is saved to:
+When you quit a session with `q`, `quit`, or `exit`, your full conversation is saved to:
 
 ```bash
 conversations/session_YYYY-MM-DD_HH-MM-SS-topic-we-discussed.md
 
 ```
 
-This lets you review past sessions, reflect, or build a study journal.
+This lets you review past sessions, reflect, or build a fitness journal.
 
 ---
 
 ### Example Session ✅
 
 ```bash
-What coding topic are we covering today?
+Fitness Agent: I'm Ted, your fitness agent.  
+What can I help you with today?
+
 Use [q] to quit
 
-You: How do I write a recursive function in Python?
-Tutor: What do you think recursion means in your own words?
+You: I want to get fit, of course!
+Fitness Agent: That's fantastic! Getting fit is a rewarding journey. Let’s get started with some questions to tailor your fitness program. What are your specific fitness goals? For example, are you looking to lose weight, build muscle, improve endurance, etc.?
 
 ```
 
